@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+!/Frontend/.env.development
+!/Frontend/.env.production
+/Backend/target/
+/Backend/data/
+/Backend/*.db
+/Backend/*.db-*
+/Backend/*.sqlite
+/Backend/*.sqlite-*
+
+# Graphify generated graph, cache, and reports
+/graphify-out/

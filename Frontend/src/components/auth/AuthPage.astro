@@ -1,0 +1,36 @@
+---
+import "../../styles/global.css";
+import AuthForm from "./AuthForm.astro";
+import AuthVisual from "./AuthVisual.astro";
+import type { AuthMode } from "../../util/auth-validation";
+
+interface Props { mode: AuthMode; }
+const { mode } = Astro.props;
+const title = mode === "register" ? "Crie sua conta" : "Entre na sua conta";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173f63" />
+    <meta name="description" content={`${title} no AI CRM para trabalhar com seus objetos e banco de dados.`} />
+    <title>{title} — AI_CRM</title>
+  </head>
+  <body class="font-sans">
+    <main class="auth-shell">
+      <AuthVisual />
+      <div class="form-panel"><AuthForm mode={mode} /></div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .auth-shell { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; min-height: 100vh; min-height: 100dvh; background: var(--surface); }
+  .form-panel { display: flex; min-width: 0; padding: 3rem clamp(1.75rem, 4.5vw, 4rem); }
+  @media (max-width: 760px) {
+    .auth-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .form-panel { padding: 2rem 1.25rem 1.75rem; }
+  }
+</style>

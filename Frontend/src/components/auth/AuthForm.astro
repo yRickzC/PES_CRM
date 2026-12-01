@@ -1,0 +1,68 @@
+---
+import AuthField from "./AuthField.astro";
+import type { AuthMode } from "../../util/auth-validation";
+
+interface Props { mode: AuthMode; }
+const { mode } = Astro.props;
+const isRegister = mode === "register";
+---
+
+<section class="auth-content" aria-labelledby="auth-title">
+  <div class="form-heading">
+    <span class="welcome-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4 18.4 5.6" /></svg>
+    </span>
+    <h1 id="auth-title">{isRegister ? "Crie sua conta" : "Bom ter você de volta"}</h1>
+    <p>{isRegister ? "Cadastre-se para acessar o RCRM." : "Entre com seu e-mail e senha para acessar o RCRM."}</p>
+  </div>
+
+  <form method="post" data-auth-form data-mode={mode}>
+    <div class="form-fields">
+      {isRegister && <AuthField name="name" label="Nome completo" placeholder="Como você se chama?" autocomplete="name" />}
+      <AuthField name="email" label="E-mail" type="email" placeholder="voce@exemplo.com" autocomplete="email" />
+      <AuthField name="password" label="Senha" type="password" placeholder={isRegister ? "Crie uma senha" : "Digite sua senha"} autocomplete={isRegister ? "new-password" : "current-password"} {...(isRegister ? { hint: "De 8 a 128 caracteres." } : {})} />
+      {isRegister && <AuthField name="confirmPassword" label="Confirmar senha" type="password" placeholder="Repita sua senha" autocomplete="new-password" />}
+    </div>
+
+    <button class="auth-button primary-button" type="submit" disabled>
+      <span>{isRegister ? "Criar conta" : "Entrar"}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+    </button>
+    <p class="form-status" role="status" aria-live="polite" aria-atomic="true" data-auth-status></p>
+    <noscript><p class="no-script">Ative o JavaScript para validar e enviar o formulário.</p></noscript>
+  </form>
+
+  <div class="auth-divider"><span>{isRegister ? "Já tem uma conta?" : "Novo por aqui?"}</span></div>
+  <a class="auth-button secondary-button" href={isRegister ? "/" : "/registro"}>{isRegister ? "Entrar na minha conta" : "Criar uma conta"}</a>
+</section>
+
+<script>
+  import { initializeAuthForm } from "../../util/auth-form";
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-auth-form]")) {
+    initializeAuthForm(form);
+  }
+</script>
+
+<style>
+  .auth-content { width: 100%; max-width: 24rem; margin: auto; }
+  .form-heading { margin-bottom: 1.875rem; }
+  .welcome-mark { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid var(--border); border-radius: 0.75rem; color: var(--secondary); margin-bottom: 1.5rem; }
+  .welcome-mark svg { width: 1.375rem; height: 1.375rem; }
+  h1 { margin: 0 0 0.75rem; font-family: var(--font-display, "Trebuchet MS"), "Segoe UI", sans-serif; font-size: clamp(1.875rem, 3.3vw, 2.375rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.055em; }
+  .form-heading p { margin: 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; }
+  .form-fields { display: grid; gap: 1.125rem; }
+  .auth-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; min-height: 3rem; padding: 0.75rem 1rem; border: 1px solid transparent; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 150ms, border-color 150ms; }
+  .auth-button:focus-visible { outline: 3px solid var(--info); outline-offset: 3px; }
+  .primary-button { margin-top: 1.5rem; background: var(--primary); color: var(--on-primary); }
+  .primary-button:hover { background: var(--primary-hover); }
+  .primary-button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .primary-button svg { width: 1.125rem; height: 1.125rem; }
+  .form-status { margin: 0; color: var(--danger); font-size: 0.8125rem; line-height: 1.6; }
+  .form-status:not(:empty) { margin-top: 0.75rem; }
+  .no-script { color: var(--danger); font-size: 0.8125rem; }
+  .auth-divider { display: flex; align-items: center; gap: 1rem; margin: 1.75rem 0 1.125rem; color: var(--text-muted); font-size: 0.75rem; }
+  .auth-divider::before, .auth-divider::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+  .secondary-button { border-color: var(--border); background: transparent; color: var(--text); }
+  .secondary-button:hover { background: var(--surface-inset); border-color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .auth-button { transition: none; } }
+</style>

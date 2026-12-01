@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  --background: #f6f8fb;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-inset: #f0f4f8;
+  --primary: #173f63;
+  --primary-hover: #214f73;
+  --secondary: #126b67;
+  --text: #192a3a;
+  --text-muted: #516275;
+  --border: #d6e0e8;
+  --accent-soft: #e2f2ef;
+  --on-primary: #ffffff;
+
+  --success: #16734e;
+  --warning: #a56615;
+  --danger: #b53c45;
+  --info: #2568a3;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0b1420;
+  --surface: #152333;
+  --surface-raised: #1c2d3f;
+  --surface-inset: #0e1b29;
+  --primary: #88bce2;
+  --primary-hover: #a9d0ed;
+  --secondary: #55b6ac;
+  --text: #ecf3f7;
+  --text-muted: #a9bbc8;
+  --border: #31465a;
+  --accent-soft: #173d3f;
+  --on-primary: #0b1420;
+
+  --success: #4fd4a0;
+  --warning: #f0bc67;
+  --danger: #f08087;
+  --info: #80baf0;
+}
+
+@theme inline {
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-inset: var(--surface-inset);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-primary: var(--on-primary);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: var(--on-primary);
+  background: var(--primary);
+}

@@ -1,0 +1,70 @@
+---
+import type { AuthFieldName } from "../../util/auth-validation";
+
+interface Props {
+  name: AuthFieldName;
+  label: string;
+  type?: "text" | "email" | "password";
+  placeholder: string;
+  autocomplete: string;
+  hint?: string;
+}
+
+const { name, label, type = "text", placeholder, autocomplete, hint } = Astro.props;
+const id = `auth-${name}`;
+const isPassword = type === "password";
+---
+
+<div class="auth-field">
+  <label for={id}>{label}</label>
+  <div class="input-wrap">
+    <input
+      id={id}
+      name={name}
+      type={type}
+      placeholder={placeholder}
+      autocomplete={autocomplete}
+      required
+      spellcheck={false}
+      autocapitalize={name === "name" ? "words" : "none"}
+      aria-describedby={`${id}-error${hint ? ` ${id}-hint` : ""}`}
+      aria-invalid="false"
+      data-auth-input
+      class:list={[{ "password-input": isPassword }]}
+    />
+    {isPassword && (
+      <button class="password-toggle" type="button" aria-label={name === "confirmPassword" ? "Mostrar confirmação de senha" : "Mostrar senha"} aria-controls={id} aria-pressed="false" data-password-toggle hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+          <path class="eye-slash" d="m4 4 16 16" />
+        </svg>
+      </button>
+    )}
+  </div>
+  {hint && <p class="field-hint" id={`${id}-hint`}>{hint}</p>}
+  <p class="field-error" id={`${id}-error`} data-error-for={name} aria-live="polite" hidden></p>
+</div>
+
+<style>
+  .auth-field { display: grid; gap: 0.5rem; min-width: 0; }
+  label { font-size: 0.8125rem; font-weight: 600; }
+  .input-wrap { position: relative; }
+  input { box-sizing: border-box; width: 100%; min-height: 3rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--surface-inset); padding: 0.75rem 0.875rem; color: var(--text); font-size: 1rem; transition: border-color 150ms, box-shadow 150ms; }
+  input::placeholder { color: var(--text-muted); opacity: 0.8; }
+  input:hover { border-color: var(--text-muted); }
+  input:focus-visible { border-color: var(--primary); outline: 3px solid color-mix(in srgb, var(--primary) 18%, transparent); outline-offset: 1px; }
+  input[aria-invalid="true"] { border-color: var(--danger); }
+  .password-input { padding-right: 3rem; }
+  .password-toggle { position: absolute; top: 50%; right: 0.25rem; transform: translateY(-50%); display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 0; border-radius: 0.375rem; background: transparent; color: var(--text-muted); cursor: pointer; }
+  .password-toggle[hidden] { display: none; }
+  .password-toggle:hover { color: var(--primary); }
+  .password-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+  svg { width: 1.125rem; height: 1.125rem; }
+  .eye-slash { display: none; }
+  [aria-pressed="true"] .eye-slash { display: block; }
+  .field-hint, .field-error { margin: 0; font-size: 0.75rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .field-hint { color: var(--text-muted); }
+  .field-error { color: var(--danger); }
+  @media (prefers-reduced-motion: reduce) { input { transition: none; } }
+</style>

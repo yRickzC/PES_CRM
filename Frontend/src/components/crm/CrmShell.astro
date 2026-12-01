@@ -1,0 +1,132 @@
+---
+import "../../styles/crm.css";
+import { icon } from "../../lib/crm/ui";
+import { navigation } from "../../lib/crm/views";
+
+const sidebarNavigation = navigation.filter(({ id }) => id !== "treinamento");
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="description" content="RCRM. Prospecção, perfis de clientes, histórico de conversas e avaliação de mensagens comerciais." />
+    <title>Visão geral | RCRM</title>
+  </head>
+  <body>
+    <section class="crm-session" data-session-panel aria-label="Sessão">
+      <p role="status" data-session-status>Verificando sua sessão…</p>
+      <button type="button" class="button primary" data-session-retry hidden>Tentar novamente</button>
+      <noscript><p>Ative o JavaScript para acessar o CRM.</p></noscript>
+    </section>
+    <div data-crm-content hidden>
+    <a class="skip-link" href="#main" data-skip>Ir para o conteúdo</a>
+    <div class="crm-shell">
+      <aside class="sidebar" id="sidebar">
+        <a href="#dashboard" class="brand" aria-label="RCRM, visão geral">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sidebar-label"><strong>RCRM<span>.</span></strong><small>Prospecção comercial</small></span>
+        </a>
+        <nav class="navigation" aria-label="Navegação principal">
+          <p class="sidebar-label">Comercial</p>
+          {sidebarNavigation.map(({ id, label, icon: symbol }) => (
+            <a href={`#${id}`} data-nav={id} aria-current={id === "dashboard" ? "page" : undefined}>
+              <Fragment set:html={icon(symbol)} />
+              <span class="sidebar-label">{label}</span>
+            </a>
+          ))}
+        </nav>
+        <div class="sidebar-footer">
+          <div class="profile">
+            <span class="avatar" aria-hidden="true" data-profile-avatar></span>
+            <span class="sidebar-label"><strong data-profile-identity></strong><small data-profile-email></small></span>
+          </div>
+          <button type="button" class="button sidebar-sign-out" data-sign-out>
+            <Fragment set:html={icon("sign-out")} />
+            <span class="sidebar-label">Sair</span>
+          </button>
+          <p role="status" class="crm-sign-out-status" data-sign-out-status></p>
+        </div>
+      </aside>
+      <button class="scrim" type="button" data-scrim aria-label="Fechar navegação" tabindex="-1" hidden></button>
+      <div class="workspace">
+        <header class="topbar">
+          <button class="icon-button menu-toggle" type="button" data-menu aria-label="Menu de navegação" aria-controls="sidebar" aria-expanded="false"><Fragment set:html={icon("menu")} /></button>
+          <div class="top-actions">
+            <button class="global-search" type="button" data-open-search aria-label="Busca global">
+              <Fragment set:html={icon("search")} /><span>Buscar no CRM</span><kbd>Ctrl K</kbd>
+            </button>
+            <details class="quick-create-menu" id="quick-create-menu">
+              <summary class="button primary quick-create">
+                <Fragment set:html={icon("plus")} /> <span>Novo cliente</span><Fragment set:html={icon("down")} />
+              </summary>
+              <div class="quick-create-options">
+                <button type="button" data-action="contact"><Fragment set:html={icon("edit")} /> Manualmente</button>
+                <button type="button" data-action="import-contacts"><Fragment set:html={icon("note")} /> Por CSV</button>
+              </div>
+            </details>
+          </div>
+        </header>
+        <main id="main" class="page-content" tabindex="-1" aria-busy="true">
+          <p class="panel profile-body" role="status">Carregando CRM…</p>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="crm-dialog" id="record-dialog" aria-labelledby="modal-title"></dialog>
+    <dialog class="crm-dialog search-dialog" id="search-dialog" aria-label="Busca global">
+      <div class="command-input"><Fragment set:html={icon("search")} />
+        <input type="search" id="global-search" placeholder="Buscar no CRM…" aria-label="Buscar clientes e exemplos" />
+        <button type="button" class="icon-button" data-close-search aria-label="Fechar busca"><Fragment set:html={icon("close")} /></button>
+      </div>
+      <div id="global-results" class="command-results"></div>
+    </dialog>
+    <button type="button" class="button primary agent-toggle" id="agent-toggle" aria-expanded="false" aria-controls="agent-panel">
+      <Fragment set:html={icon("sparkles")} /> Agente CRM
+    </button>
+    <section class="panel agent-panel" id="agent-panel" aria-labelledby="agent-title" hidden>
+      <div class="panel-heading"><div><h2 id="agent-title">Agente assistente do CRM</h2></div>
+        <button type="button" class="icon-button" data-agent-close aria-label="Fechar agente"><Fragment set:html={icon("close")} /></button>
+      </div>
+      <div class="profile-body agent-body">
+        <div id="agent-response" aria-live="polite">
+          <p>Consulte clientes, navegue ou prepare um formulário.</p>
+        </div>
+        <details class="opportunity-history"><summary>Exemplos de comandos</summary>
+          <ul class="insight-list">
+            <li>Buscar cliente [nome]</li>
+            <li>Abrir funil</li>
+            <li>Histórico de [nome]</li>
+            <li>Filtrar clientes por segmento [segmento]</li>
+            <li>Cadastrar cliente [nome] da empresa [empresa]</li>
+            <li>Registrar conversa para [nome]: [mensagem]</li>
+            <li>Agendar retorno para [nome] em [AAAA-MM-DD]</li>
+            <li>Mostrar contatos pendentes</li>
+            <li>Excluir cliente [nome]</li>
+          </ul>
+        </details>
+        <form id="agent-form" class="feature-form"><label class="form-field"><span>Comando</span>
+          <input id="agent-input" required maxlength="500" placeholder="Ex.: Abrir funil" /></label>
+          <button type="submit" class="button primary">Executar</button>
+        </form>
+      </div>
+    </section>
+    <div class="toast" id="toast" role="status" aria-atomic="true"></div>
+    </div>
+  </body>
+</html>
+
+<script>
+  import { mountCrmSession } from "../../util/crm-session";
+  mountCrmSession();
+</script>
+
+<style>
+  .crm-session { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; }
+  [hidden] { display: none; }
+  .crm-sign-out-status { margin: 0; font-size: 0.75rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .crm-sign-out-status:empty { display: none; }
+  .profile > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,53 @@
+<aside class="auth-visual" aria-label="AI CRM">
+  <div class="visual-top">
+    <div class="brand" aria-label="AI CRM"><span class="brand-mark" aria-hidden="true">A</span><span>AI<span class="brand-suffix">_CRM</span></span></div>
+  </div>
+
+  <div class="model-landscape" aria-hidden="true">
+    <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+    <svg class="connections" viewBox="0 0 480 440" fill="none">
+      <g stroke="currentColor" stroke-width="1">
+        <path d="m80 120 155 68 146-81M80 120l64 174 91-106 92 120 54-201M144 294l183 14M235 188l-5 181M144 294l86 75 97-61" />
+        <path d="m80 120 150 249 151-262M144 294l237-187" opacity=".3" />
+      </g>
+      <g fill="currentColor">
+        <circle cx="80" cy="120" r="5" /><circle cx="235" cy="188" r="8" /><circle cx="381" cy="107" r="5" /><circle cx="144" cy="294" r="5" /><circle cx="327" cy="308" r="6" /><circle cx="230" cy="369" r="4" />
+      </g>
+      <circle cx="235" cy="188" r="19" stroke="currentColor" opacity=".4" />
+    </svg>
+    <div class="landscape-ridge ridge-back"></div><div class="landscape-ridge ridge-front"></div>
+  </div>
+
+  <div class="visual-copy">
+    <span class="visual-rule" aria-hidden="true"></span>
+    <h2>Gerencie seus clientes.</h2>
+  </div>
+</aside>
+
+<style>
+  .auth-visual { position: relative; isolation: isolate; display: flex; min-height: 0; flex-direction: column; overflow: hidden; background: #173f63; color: #f0f7fb; }
+  .visual-top { position: relative; z-index: 2; display: flex; align-items: center; padding: 1.75rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.625rem; color: inherit; font-family: var(--font-display, "Trebuchet MS"), "Segoe UI", sans-serif; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.06em; text-decoration: none; }
+  .brand-mark { display: grid; width: 1.875rem; height: 1.875rem; place-items: center; border: 1px solid #ffffff60; border-radius: 0.5rem; font-size: 0.9375rem; }
+  .brand-suffix { color: #c0d6e5; }
+  .model-landscape { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 65% 20%, #367b91 0%, transparent 60%), linear-gradient(160deg, #173f63 20%, #125552 100%); }
+  .connections { position: absolute; top: 10%; left: -3%; width: 106%; height: 61%; color: #c4e6e0; opacity: 0.65; }
+  .orbit { position: absolute; top: 7%; left: -20%; width: 140%; height: 70%; border: 1px solid #c0e9e41c; border-radius: 50%; transform: rotate(-32deg); }
+  .orbit-inner { inset: 14% -9% auto; width: 118%; height: 55%; }
+  .landscape-ridge { position: absolute; width: 150%; height: 60%; border-radius: 48% 52% 0 0; transform: rotate(-23deg); }
+  .ridge-back { left: -30%; bottom: -13%; background: linear-gradient(180deg, #245e70, #173f63 75%); box-shadow: 0 -1px 0 #8dc6c237; }
+  .ridge-front { right: -40%; bottom: -27%; background: linear-gradient(165deg, #18394e, #0c263b 80%); transform: rotate(22deg); box-shadow: 0 -1px 0 #a9d0ed24; }
+  .visual-copy { margin-top: auto; padding: 2rem 2.75rem 2.25rem; }
+  .visual-rule { display: block; width: 2rem; height: 3px; margin-bottom: 1.5rem; border-radius: 2px; background: #9ed7ca; }
+  h2 { margin: 0; font-family: var(--font-display, "Trebuchet MS"), "Segoe UI", sans-serif; font-size: clamp(2rem, 3.3vw, 3rem); font-weight: 400; line-height: 1.13; letter-spacing: -0.055em; }
+  @media (max-width: 760px) {
+    .auth-visual { min-height: 15rem; }
+    .visual-top { padding: 1.25rem; }
+    .visual-copy { padding: 1.25rem 1.5rem 1.75rem; }
+    .visual-rule { display: none; }
+    h2 { font-size: 1.875rem; }
+    .connections { top: -15%; left: 43%; width: 65%; height: 130%; opacity: 0.35; }
+    .ridge-back { bottom: -35%; }
+    .ridge-front { bottom: -45%; }
+  }
+</style>
